@@ -1,17 +1,34 @@
 
 package com.example.demo.models;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+@Entity
+@Table(name = "appointments")
 public class Appointment {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "doctor_id", nullable = false)
     private Long doctorId;
+
+    @Column(name = "patient_id", nullable = false)
     private Long patientId;
+
+    @Column(name = "appointment_date", nullable = false)
     private LocalDate appointmentDate;
+
+    @Column(name = "appointment_time", nullable = false)
     private LocalTime appointmentTime;
+
+    @Column(nullable = false, length = 30)
     private String status;
+
+    @Column(columnDefinition = "TEXT")
     private String reason;
 
     public Appointment() {
