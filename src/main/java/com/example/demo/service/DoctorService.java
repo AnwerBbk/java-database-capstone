@@ -5,6 +5,8 @@ import com.example.demo.models.Doctor;
 import com.example.demo.repository.DoctorRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -52,5 +54,15 @@ public class DoctorService {
 
         doctorRepository.deleteById(id);
         return true;
+    }
+
+    public List<Doctor> searchAvailableDoctors(
+            String specialty,
+            LocalDate date,
+            LocalTime time) {
+
+        return doctorRepository
+                .findAvailableDoctorsBySpecialtyAndDateAndTime(
+                        specialty, date, time);
     }
 }

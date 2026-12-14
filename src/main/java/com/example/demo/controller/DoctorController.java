@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import com.example.demo.models.Doctor;
 import com.example.demo.service.DoctorService;
 import org.springframework.http.ResponseEntity;
@@ -27,6 +29,16 @@ public class DoctorController {
         return doctorService.getDoctorById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/search")
+    public List<Doctor> searchAvailableDoctors(
+            @RequestParam String specialty,
+            @RequestParam LocalDate date,
+            @RequestParam LocalTime time) {
+
+        return doctorService.searchAvailableDoctors(
+                specialty, date, time);
     }
 
     @PostMapping
